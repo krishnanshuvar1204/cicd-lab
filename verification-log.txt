@@ -1,0 +1,197 @@
+@krishnanshuvar1204 ➜ /workspaces/cicd-lab (test/broken-status) $ mvn -B clean test
+
+docker exec <container-id> whoami
+
+gh run list --limit 3
+
+kubectl describe deployment order-service
+
+kubectl rollout history deployment/order-service
+[INFO] Scanning for projects...
+[INFO] Loaded 24706 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.cloudlab:order-service >---------------------
+[INFO] Building order-service 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ order-service ---
+[INFO] Deleting /workspaces/cicd-lab/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ order-service ---
+[INFO] skip non existing resourceDirectory /workspaces/cicd-lab/src/main/resources
+[INFO] skip non existing resourceDirectory /workspaces/cicd-lab/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ order-service ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ order-service ---
+[INFO] skip non existing resourceDirectory /workspaces/cicd-lab/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ order-service ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ order-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.cloudlab.app.OrderApplicationTest
+17:49:07.631 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.cloudlab.app.OrderApplicationTest]: OrderApplicationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:49:08.070 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.cloudlab.app.OrderApplication for test class com.cloudlab.app.OrderApplicationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-12-01T17:49:08.914Z  INFO 19177 --- [           main] com.cloudlab.app.OrderApplicationTest    : Starting OrderApplicationTest using Java 25.0.5.0.2 with PID 19177 (started by codespace in /workspaces/cicd-lab)
+2026-12-01T17:49:08.917Z  INFO 19177 --- [           main] com.cloudlab.app.OrderApplicationTest    : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/home/codespace/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.20/tomcat-embed-core-10.1.20.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-01T17:49:10.809Z  INFO 19177 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:49:10.810Z  INFO 19177 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:49:10.812Z  INFO 19177 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-01T17:49:10.847Z  INFO 19177 --- [           main] com.cloudlab.app.OrderApplicationTest    : Started OrderApplicationTest in 2.436 seconds (process running for 4.368)
+WARNING: A Java agent has been loaded dynamically (/home/codespace/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.13/byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/v1/status
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.cloudlab.app.OrderApplication
+           Method = com.cloudlab.app.OrderApplication#getStatus()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"version":"1.0.0-local","service":"order-service","status":"DEGRADED"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.388 s <<< FAILURE! -- in com.cloudlab.app.OrderApplicationTest
+[ERROR] com.cloudlab.app.OrderApplicationTest.shouldReturnOperationalStatus -- Time elapsed: 0.012 s <<< FAILURE!
+java.lang.AssertionError: JSON path "$.status" expected:<OPERATIONAL> but was:<DEGRADED>
+        at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+        at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+        at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:123)
+        at org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$2(JsonPathResultMatchers.java:111)
+        at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+        at com.cloudlab.app.OrderApplicationTest.shouldReturnOperationalStatus(OrderApplicationTest.java:25)
+        at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+        at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   OrderApplicationTest.shouldReturnOperationalStatus:25 JSON path "$.status" expected:<OPERATIONAL> but was:<DEGRADED>
+[INFO] 
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.673 s
+[INFO] Finished at: 2026-12-01T17:49:11Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project order-service: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspaces/cicd-lab/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+bash: container-id: No such file or directory
+STATUS  TITLE              WORKFLOW           BRANCH             EVENT         ID           ELAPSED  AGE              
+X       test: simulate...  Cloud-Native C...  test/broken-st...  pull_request  46705692350  19s      about 9 minute...
+✓       feat: initial ...  Cloud-Native C...  main               push          46704964417  2m23s    about 13 minut...
+Name:                   order-service
+Namespace:              default
+CreationTimestamp:      Tue, 01 Dec 2026 17:34:40 +0000
+Labels:                 app=order-service
+Annotations:            deployment.kubernetes.io/revision: 3
+Selector:               app=order-service
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:  app=order-service
+  Containers:
+   order-service:
+    Image:      order-service:1.0.0-local
+    Port:       8080/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     500m
+      memory:  384Mi
+    Requests:
+      cpu:      100m
+      memory:   192Mi
+    Liveness:   http-get http://:8080/healthz delay=15s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:8080/healthz delay=5s timeout=1s period=5s successThreshold=1 failureThreshold=3
+    Environment:
+      APP_VERSION:  1.0.0-local
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  order-service-d68976b47 (0/0 replicas created)
+NewReplicaSet:   order-service-8bcdd4784 (2/2 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  14m    deployment-controller  Scaled up replica set order-service-8bcdd4784 from 0 to 2
+  Normal  ScalingReplicaSet  9m5s   deployment-controller  Scaled up replica set order-service-d68976b47 from 0 to 1
+  Normal  ScalingReplicaSet  4m32s  deployment-controller  Scaled down replica set order-service-d68976b47 from 1 to 0
+deployment.apps/order-service 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
